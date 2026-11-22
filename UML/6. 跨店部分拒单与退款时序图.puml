@@ -1,0 +1,47 @@
+@startuml
+title 跨店部分拒单与退款时序图
+autonumber
+skinparam shadowing false
+skinparam defaultFontName Microsoft YaHei
+
+actor "A店商家" as MerchantA
+actor "B店商家" as MerchantB
+boundary "商家端" as MerchantUI
+control "业务接口/权限校验" as API
+control "订单管理" as Order
+control "退款管理" as Refund
+control "通知与异常处理" as Notify
+control "操作日志" as Log
+
+MerchantA -> MerchantUI : 拒绝A店子订单并填写原因
+MerchantUI -> API : 提交A店拒单请求
+API -> API : 校验商家身份及A店订单归属
+API -> Order : 请求拒绝A店子订单
+
+Order -> Order : 检查A店子订单已支付且待接单状态
+Order -> Order : 将A店子订单记为拒单
+Order -> Log : 记录商家、时间、原因和状态变化
+
+Order -> Refund : 为A店部分启动退款处理
+Refund -> Refund : 关联原支付记录与A店子订单
+Refund -> Refund : 检查请求是否重复退款
+Refund -> Refund : 保存退款处理记录
+Refund --> Order : 返回退款处理记录及当前结果
+
+Order -> Notify : 通知顾客A店拒单及退款处理情况
+Order -> Notify : 提醒相关人员处理退款
+Order --> API : 返回A店拒单结果
+API --> MerchantUI : 显示A店拒单成功
+MerchantUI --> MerchantA : 显示处理结果
+
+MerchantB -> MerchantUI : 接受B店子订单
+MerchantUI -> API : 提交B店接单请求
+API -> API : 校验商家身份及B店订单归属
+API -> Order : 请求接受B店子订单
+Order -> Order : 检查B店子订单仍为待接单
+Order -> Order : 将B店子订单状态转为制作中
+Order -> Log : 记录B店接单
+Order --> API : 返回B店接单结果
+API --> MerchantUI : 显示B店制作中
+MerchantUI --> MerchantB : 显示处理结果
+@enduml

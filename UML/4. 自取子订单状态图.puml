@@ -1,0 +1,37 @@
+@startuml
+title 自取子订单状态图
+skinparam shadowing false
+skinparam defaultFontName Microsoft YaHei
+hide empty description
+
+state "待支付" as PendingPayment
+state "待接单" as PendingAcceptance
+state "制作中" as Preparing
+state "待取餐" as ReadyForPickup
+state "已取餐" as PickedUp
+state "已完成" as Completed
+state "已取消" as Cancelled
+state "拒单" as Rejected
+
+[*] --> PendingPayment : 顾客创建自取订单
+
+PendingPayment --> PendingAcceptance : 支付成功
+PendingPayment --> Cancelled : 顾客取消
+PendingPayment --> Cancelled : 15分钟未支付
+PendingPayment --> PendingPayment : 支付失败
+
+PendingAcceptance --> Preparing : 商家接单
+PendingAcceptance --> Rejected : 商家拒单
+PendingAcceptance --> Cancelled : 顾客在商家接单前取消
+
+Preparing --> ReadyForPickup : 商家出餐
+ReadyForPickup --> PickedUp : 顾客取餐后，商家确认
+PickedUp --> Completed : 确认后30分钟且无取餐争议
+PickedUp --> PickedUp : 顾客报告未成功取餐，创建异常记录
+PickedUp --> ReadyForPickup : 管理员判定需重新取餐
+PickedUp --> Completed : 管理员判定取餐已完成
+
+Rejected --> [*]
+Cancelled --> [*]
+Completed --> [*]
+@enduml

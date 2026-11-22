@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="campus-delivery" default="desktop" basedir=".">
+  <target name="compile">
+    <mkdir dir="out/classes/campus/delivery"/>
+    <pathconvert property="main.sources" pathsep="${line.separator}">
+      <fileset dir="backend/src/main/java" includes="**/*.java"/>
+      <map from="${basedir}${file.separator}" to=""/>
+    </pathconvert>
+    <echo file="out/sources.args" encoding="UTF-8">-encoding UTF-8 --release 17 -d out/classes
+${main.sources}</echo>
+    <exec executable="javac" failonerror="true"><arg value="@out/sources.args"/></exec>
+    <copy todir="out/classes"><fileset dir="backend/src/main/resources"/></copy>
+  </target>
+  <target name="package" depends="compile">
+    <jar destfile="out/campus-delivery.jar" basedir="out/classes">
+      <zipfileset dir="frontend" prefix="web"/>
+      <manifest>
+        <attribute name="Main-Class" value="campus.delivery.Main"/>
+        <attribute name="Class-Path" value="../lib/sqlite-jdbc-3.41.2.2.jar"/>
+      </manifest>
+    </jar>
+  </target>
+  <target name="desktop" depends="package">
+    <exec executable="powershell.exe" failonerror="true">
+      <arg line="-NoProfile -ExecutionPolicy Bypass -File desktop/build.ps1"/>
+    </exec>
+  </target>
+</project>

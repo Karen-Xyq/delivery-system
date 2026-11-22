@@ -1,0 +1,41 @@
+@startuml
+title 配送子订单状态图
+skinparam shadowing false
+hide empty description
+skinparam defaultFontName Microsoft YaHei
+
+state "待支付" as PendingPayment
+state "待接单" as PendingAcceptance
+state "制作中" as Preparing
+state "待取餐" as ReadyForPickup
+state "配送中" as Delivering
+state "已送达" as Delivered
+state "已完成" as Completed
+state "已取消" as Cancelled
+state "拒单" as Rejected
+state "异常" as ExceptionState
+
+[*] --> PendingPayment : 创建订单与店铺子订单
+
+PendingPayment --> PendingAcceptance : 支付成功
+PendingPayment --> Cancelled : 顾客取消
+PendingPayment --> Cancelled : 15分钟未支付
+PendingPayment --> PendingPayment : 支付失败
+
+PendingAcceptance --> Preparing : 商家接单
+PendingAcceptance --> Rejected : 商家拒单
+PendingAcceptance --> Cancelled : 顾客在商家接单前取消订单
+
+Preparing --> ReadyForPickup : 商家出餐
+ReadyForPickup --> Delivering : 配送人员申请配送并确认
+Delivering --> Delivered : 配送人员确认送达
+Delivered --> Completed : 系统按订单完成规则自动处理
+
+ReadyForPickup --> ExceptionState : 取餐或配送安排异常
+Delivering --> ExceptionState : 配送失败
+ExceptionState --> Cancelled : 最终订单失败并退款完成
+
+Rejected --> [*]
+Cancelled --> [*]
+Completed --> [*]
+@enduml

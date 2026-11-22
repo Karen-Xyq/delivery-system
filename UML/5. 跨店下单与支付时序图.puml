@@ -1,0 +1,82 @@
+@startuml
+title 跨店下单与支付时序图
+autonumber
+skinparam shadowing false
+skinparam defaultFontName Microsoft YaHei
+
+actor "顾客" as Customer
+boundary "顾客端" as UI
+control "业务接口/权限校验" as API
+control "订单管理" as Order
+control "购物车" as Cart
+control "店铺与菜品管理" as Catalog
+control "地址管理" as Address
+control "库存管理" as Stock
+control "模拟支付" as Payment
+control "通知模块" as Notify
+
+Customer -> UI : 提交配送订单
+UI -> API : 提交购物车与请求
+API -> API : 校验顾客身份及购物车权限
+API -> Order : 创建订单请求
+Order -> Cart : 读取所选菜品及数量
+Cart --> Order : 返回按店铺归属的购物车明细
+
+loop 对购物车涉及的每家店铺
+  Order -> Catalog : 校验营业状态、菜品库存、价格与优惠
+  Catalog --> Order : 返回校验结果与金额
+  Order -> Stock : 检查订单当前库存
+  Stock --> Order : 返回库存结果
+end
+
+opt 价格发生变化且顾客选择继续
+  Order --> API : 返回新价格并重算金额
+  API --> UI : 要求重新确认
+  UI --> Customer : 展示价格变化及费用明细
+  Customer -> UI : 确认新金额
+  UI -> API : 提交确认结果
+  API -> Order : 继续创建订单
+end
+
+Order -> Address : 获取配送地址
+Address --> Order : 返回地址信息
+Order -> Order : 按店铺生成子订单
+Order -> Order : 保存商品、费用及地址
+Order --> API : 返回待支付主订单与15分钟有效期
+API --> UI : 展示订单与应付金额
+UI --> Customer : 显示待支付订单
+
+Customer -> UI : 进入模拟支付
+UI -> API : 请求支付订单
+API -> Order : 校验订单状态为待支付
+Order -> Address : 检查地址及联系人完整性
+Address --> Order : 返回校验结果
+Order -> Stock : 重新检查并占用订单库存
+Stock --> Order : 返回库存占用结果
+
+alt 库存预占成功
+  Order -> Payment : 发起支付
+  Payment --> Order : 返回支付成功或失败
+
+  alt 模拟支付成功
+    Order -> Stock : 确认库存扣减
+    Stock --> Order : 返回扣减结果
+    Order -> Order : 各店子订单进入待接单
+    loop 对每家店铺
+      Order -> Notify : 通知对应商家处理子订单
+    end
+    Order --> API : 返回支付成功及订单状态
+    API --> UI : 显示支付成功
+    UI --> Customer : 显示各店子订单状态
+  else 模拟支付失败
+    Order --> API : 保持待支付并返回失败结果
+    API --> UI : 展示支付失败
+    UI --> Customer : 提示重试
+  end
+
+else 库存预占失败
+  Order --> API : 返回缺货菜品与失败原因
+  API --> UI : 显示库存变化
+  UI --> Customer : 提示重新选择或确认商品
+end
+@enduml

@@ -1,0 +1,157 @@
+@startuml
+title 核心业务类图
+top to bottom direction
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam defaultFontName Microsoft YaHei
+
+package "用户与店铺" {
+  class "用户" as User {
+    +用户编号: String
+    +账号: String
+    +角色集合: Set
+    +校验权限(操作, 资源): Boolean
+  }
+
+  enum "角色类型" as RoleType {
+    顾客
+    商家
+    配送人员
+    平台管理员
+  }
+
+  class "店铺" as Store {
+    +店铺编号: String
+    +名称: String
+    +营业状态: String
+    +是否开放预约: Boolean
+  }
+
+  class "菜品" as Product {
+    +菜品编号: String
+    +当前名称: String
+    +当前价格: Decimal
+    +上架状态: String
+  }
+}
+
+package "购物车与订单" {
+  class "购物车" as Cart {
+    +购物车编号: String
+    +添加菜品(菜品, 数量)
+    +调整数量(菜品, 数量)
+  }
+
+  class "购物车明细" as CartItem {
+    +数量: Integer
+  }
+
+  class "主订单" as MainOrder {
+    +订单编号: String
+    +创建时间: DateTime
+    +订单类型: String
+    +预约时间: DateTime
+    +总金额: Decimal
+    +拆分子订单()
+    +申请取消()
+  }
+
+  class "子订单" as SubOrder {
+    +子订单编号: String
+    +履约方式: String
+    +状态: String
+    +店铺金额: Decimal
+    +接单()
+    +拒单()
+    +更新履约状态()
+  }
+
+  class "订单明细" as OrderItem {
+    +菜品名称快照: String
+    +单价快照: Decimal
+    +数量: Integer
+    +小计: Decimal
+  }
+
+  class "订单地址记录" as OrderAddress {
+    +记录编号: String
+    +联系人快照: String
+    +联系电话快照: String
+    +详细地址快照: String
+    +生效时间: DateTime
+  }
+}
+
+package "支付与库存" {
+  class "库存占用记录" as StockHold {
+    +占用编号: String
+    +数量: Integer
+    +适用日期: Date
+    +状态: String
+    +锁定时间: DateTime
+    +过期时间: DateTime
+    +释放()
+  }
+
+  class "支付记录" as PaymentRecord {
+    +支付流水号: String
+    +支付金额: Decimal
+    +支付状态: String
+    +支付时间: DateTime
+  }
+
+  class "退款记录" as RefundRecord {
+    +退款编号: String
+    +申请金额: Decimal
+    +退款状态: String
+    +处理时间: DateTime
+    +处理退款()
+  }
+}
+
+package "配送与审计" {
+  class "配送任务" as DeliveryTask {
+    +任务编号: String
+    +任务状态: String
+    +分配时间: DateTime
+    +确认取餐()
+    +确认送达()
+    +上报异常()
+  }
+
+  class "操作日志" as OperationLog {
+    +日志编号: String
+    +业务对象类型: String
+    +业务对象编号: String
+    +操作: String
+    +结果: String
+    +原因: String
+    +操作时间: DateTime
+  }
+}
+
+User --> RoleType : 角色
+User --> Store : 商家管理权限
+Store --> Product : 维护菜品库存与种类
+
+User --> Cart : 顾客拥有
+Cart --> CartItem : 包含
+Product --> CartItem : 加入
+
+User --> MainOrder : 顾客创建
+MainOrder --> SubOrder : 按店铺拆分
+Store --> SubOrder : 对应店铺
+SubOrder --> OrderItem : 包含
+Product --> OrderItem : 菜品来源
+MainOrder --> OrderAddress : 配送地址
+
+SubOrder --> StockHold : 占用库存
+Product --> StockHold : 占用
+MainOrder --> PaymentRecord : 支付
+PaymentRecord --> RefundRecord : 退款
+SubOrder --> RefundRecord : 对应退款部分
+
+SubOrder --> DeliveryTask : 配送任务
+User --> DeliveryTask : 授权配送员
+User --> OperationLog : 执行操作
+@enduml

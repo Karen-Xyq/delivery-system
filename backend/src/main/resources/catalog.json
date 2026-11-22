@@ -1,0 +1,298 @@
+{
+  "shops": [
+    {
+      "id": "s1",
+      "name": "一食堂 · 阿婆红烧肉",
+      "rating": 4.9,
+      "sales": 3200,
+      "distance": 600,
+      "fee": 200,
+      "min": 1000,
+      "open": true,
+      "reserve": true,
+      "hours": "06:30-23:00",
+      "discount": 0,
+      "threshold": 0,
+      "category": "炒菜盖浇饭",
+      "image": "b7cf1424e354b64b37c9c9c00287df0fc4752982.png",
+      "address": "一食堂二楼 12 号",
+      "desc": "食堂秘制酱汁，热饭热菜送到楼下"
+    },
+    {
+      "id": "s2",
+      "name": "麦当劳（南大仙林店）",
+      "rating": 4.2,
+      "sales": 4000,
+      "distance": 100,
+      "fee": 1000,
+      "min": 4000,
+      "open": true,
+      "reserve": true,
+      "hours": "06:30-23:00",
+      "discount": 0,
+      "threshold": 0,
+      "category": "炸鸡汉堡",
+      "image": "0cb4d2491fb68328bca5288ef85fc4897ef52a3f.png",
+      "address": "南大仙林校区西门",
+      "desc": "人往高处走，薯往嘴里送"
+    },
+    {
+      "id": "s3",
+      "name": "瑞幸咖啡（南大仙林店）",
+      "rating": 4.6,
+      "sales": 200,
+      "distance": 400,
+      "fee": 0,
+      "min": 2000,
+      "open": true,
+      "reserve": true,
+      "hours": "07:00-22:00",
+      "discount": 0,
+      "threshold": 0,
+      "category": "靓汤饮料",
+      "image": "e31f433fd9c6b0820f4ff40ffb7b6cc8e9f0b0dd.jpg",
+      "address": "南大仙林校区生活区",
+      "desc": "岭南人说露水最知时节，荔枝要趁早摘下"
+    },
+    {
+      "id": "s4",
+      "name": "校门口炸鸡汉堡铺",
+      "rating": 4.9,
+      "sales": 2380,
+      "distance": 800,
+      "fee": 300,
+      "min": 0,
+      "open": true,
+      "reserve": true,
+      "hours": "06:30-23:00",
+      "discount": 0,
+      "threshold": 0,
+      "category": "炸鸡汉堡",
+      "image": "b76223022f027313109c82b738619da399aebec2.png",
+      "address": "南大校门口商业街 8 号",
+      "desc": "现做汉堡，香脆好滋味"
+    }
+  ],
+  "products": [
+    {
+      "id": "p1",
+      "shop": "s1",
+      "name": "招牌红烧肉盖饭",
+      "price": 1580,
+      "stock": 26,
+      "image": "b7cf1424e354b64b37c9c9c00287df0fc4752982.png",
+      "category": "热销爆款",
+      "desc": "肥瘦分明 · 食堂秘制酱汁 · 配卤蛋",
+      "listed": true,
+      "futureStock": 50
+    },
+    {
+      "id": "p2",
+      "shop": "s1",
+      "name": "香辣鸡腿饭",
+      "price": 1680,
+      "stock": 18,
+      "image": "b7cf1424e354b64b37c9c9c00287df0fc4752982.png",
+      "category": "招牌盖饭",
+      "desc": "现炸鸡腿 · 外酥里嫩 · 免费加饭",
+      "listed": true,
+      "futureStock": 50
+    },
+    {
+      "id": "p3",
+      "shop": "s1",
+      "name": "番茄牛腩饭",
+      "price": 1800,
+      "stock": 15,
+      "image": "2080d7ebc6c50a388520f6e5440aca880cc59050.png",
+      "category": "招牌盖饭",
+      "desc": "慢炖 2 小时 · 牛肉大块",
+      "listed": true,
+      "futureStock": 50
+    },
+    {
+      "id": "p4",
+      "shop": "s1",
+      "name": "红烧肉双人套餐",
+      "price": 2800,
+      "stock": 12,
+      "image": "67956e11cdeeacf653f1913222d80ac37c02da4c.png",
+      "category": "套餐组合",
+      "desc": "红烧肉盖饭 ×2 + 例汤 + 卤蛋",
+      "listed": true,
+      "futureStock": 50
+    },
+    {
+      "id": "p5",
+      "shop": "s1",
+      "name": "招牌辣椒炒肉盖饭",
+      "price": 1900,
+      "stock": 0,
+      "image": "b7cf1424e354b64b37c9c9c00287df0fc4752982.png",
+      "category": "招牌盖饭",
+      "desc": "今日售罄，可查看或加入购物车",
+      "listed": true,
+      "futureStock": 50
+    },
+    {
+      "id": "p6",
+      "shop": "s2",
+      "name": "招牌香辣鸡腿堡",
+      "price": 1680,
+      "stock": 30,
+      "image": "3f2e9307f6fabde2b41032052280158023ca4e85.png",
+      "category": "热销爆款",
+      "desc": "中辣 · 加芝士",
+      "listed": true,
+      "futureStock": 50
+    },
+    {
+      "id": "p7",
+      "shop": "s2",
+      "name": "黄金脆薯条",
+      "price": 990,
+      "stock": 40,
+      "image": "50fa468544d2139043c5e2e59824d79ee7653f8e.png",
+      "category": "小碗配菜",
+      "desc": "大份 · 番茄酱",
+      "listed": true,
+      "futureStock": 50
+    },
+    {
+      "id": "p8",
+      "shop": "s2",
+      "name": "手打柠檬茶",
+      "price": 850,
+      "stock": 35,
+      "image": "8f058d68558bd629a18d433a1249426b0c3ba812.png",
+      "category": "靓汤饮料",
+      "desc": "少冰 · 少糖",
+      "listed": true,
+      "futureStock": 50
+    },
+    {
+      "id": "p9",
+      "shop": "s3",
+      "name": "小黄油拿铁",
+      "price": 1080,
+      "stock": 45,
+      "image": "e31f433fd9c6b0820f4ff40ffb7b6cc8e9f0b0dd.jpg",
+      "category": "靓汤饮料",
+      "desc": "热 · 醇香奶咖",
+      "listed": true,
+      "futureStock": 50
+    },
+    {
+      "id": "p10",
+      "shop": "s3",
+      "name": "生椰拿铁",
+      "price": 1290,
+      "stock": 40,
+      "image": "e31f433fd9c6b0820f4ff40ffb7b6cc8e9f0b0dd.jpg",
+      "category": "靓汤饮料",
+      "desc": "冰 · 标准甜",
+      "listed": true,
+      "futureStock": 50
+    },
+    {
+      "id": "p11",
+      "shop": "s4",
+      "name": "招牌香辣鸡腿堡",
+      "price": 1680,
+      "stock": 26,
+      "image": "3f2e9307f6fabde2b41032052280158023ca4e85.png",
+      "category": "热销爆款",
+      "desc": "中辣 · 加芝士",
+      "listed": true,
+      "futureStock": 50
+    },
+    {
+      "id": "p12",
+      "shop": "s4",
+      "name": "黄金脆薯条",
+      "price": 990,
+      "stock": 40,
+      "image": "50fa468544d2139043c5e2e59824d79ee7653f8e.png",
+      "category": "小碗配菜",
+      "desc": "大份 · 番茄酱",
+      "listed": true,
+      "futureStock": 50
+    },
+    {
+      "id": "p13",
+      "shop": "s4",
+      "name": "手打柠檬茶",
+      "price": 850,
+      "stock": 35,
+      "image": "8f058d68558bd629a18d433a1249426b0c3ba812.png",
+      "category": "靓汤饮料",
+      "desc": "少冰 · 少糖",
+      "listed": true,
+      "futureStock": 50
+    }
+  ],
+  "users": [
+    {
+      "id": "C0001",
+      "name": "李同学",
+      "role": "customer",
+      "active": true
+    },
+    {
+      "id": "M0001",
+      "name": "阿婆红烧肉",
+      "role": "merchant",
+      "shop": "s1",
+      "active": true
+    },
+    {
+      "id": "M0002",
+      "name": "麦当劳",
+      "role": "merchant",
+      "shop": "s2",
+      "active": true
+    },
+    {
+      "id": "M0003",
+      "name": "瑞幸咖啡",
+      "role": "merchant",
+      "shop": "s3",
+      "active": true
+    },
+    {
+      "id": "M0004",
+      "name": "炸鸡汉堡铺",
+      "role": "merchant",
+      "shop": "s4",
+      "active": true
+    },
+    {
+      "id": "R0001",
+      "name": "小李",
+      "role": "rider",
+      "active": true
+    },
+    {
+      "id": "R0002",
+      "name": "小王",
+      "role": "rider",
+      "active": true
+    },
+    {
+      "id": "A0001",
+      "name": "平台管理员",
+      "role": "admin",
+      "active": true
+    }
+  ],
+  "addresses": [
+    {
+      "id": "addr1",
+      "owner": "C0001",
+      "name": "李同学",
+      "phone": "13800006620",
+      "detail": "南京大学仙林校区诚园3幢",
+      "note": "请放前台，勿打电话"
+    }
+  ]
+}

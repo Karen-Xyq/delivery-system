@@ -1,0 +1,61 @@
+@startuml
+title 整体架构组件图
+top to bottom direction
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam defaultFontName Microsoft YaHei
+
+package "用户界面层" {
+  component "顾客端" as CustomerUI
+  component "商家端" as ShopUI
+  component "配送端" as RiderUI
+  component "管理端" as AdminUI
+}
+
+package "接口层" {
+  component "业务接口" as API
+  component "账号与权限管理" as Auth
+}
+
+package "业务层" {
+  component "订单管理" as Order
+  component "店铺与菜品管理" as Catalog
+  component "库存管理" as Stock
+  component "支付与退款" as Payment
+  component "配送管理" as Delivery
+  component "查询与购物车" as Cart
+  component "通知与异常处理" as Support
+  component "统计与操作日志" as Audit
+}
+
+package "数据层" {
+  component "数据访问" as DataAccess
+  database "业务数据库" as DB
+}
+
+CustomerUI --> API : 提交订单
+ShopUI --> API : 接单、管理菜品
+RiderUI --> API : 提交配送请求并配送
+AdminUI --> API : 管理操作
+AdminUI --> Auth : 校验身份与操作权限
+
+API --> Audit : 查询统计记录
+API --> Cart : 查询和购物车操作
+API --> Order : 处理订单
+API --> Catalog : 店铺和菜品管理
+API --> Delivery : 配送人员调度
+API --> Payment : 发起支付、处理退款
+API --> Support : 提交异常与协调处理
+
+Cart --> Catalog : 查询店铺与菜品
+Order --> Catalog : 查询营业状态、菜品和价格
+Order --> Stock : 占用和释放库存
+Order --> Payment : 发起支付及退款
+Order --> Delivery : 创建和调整配送任务
+Order --> Support : 发送订单通知、登记异常
+Delivery --> Support : 上报配送异常
+
+Order --> DataAccess : 保存和查询订单
+Catalog --> DataAccess : 保存和查询店铺、菜品
+DataAccess --> DB : 读写数据
+@enduml

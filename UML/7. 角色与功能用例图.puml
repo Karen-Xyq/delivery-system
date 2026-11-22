@@ -1,0 +1,85 @@
+@startuml
+title 角色与功能用例图
+top to bottom direction
+skinparam shadowing false
+skinparam defaultFontName Microsoft YaHei
+
+actor "顾客" as Customer
+actor "商家" as Merchant
+actor "配送人员" as Rider
+actor "平台管理员" as Admin
+
+rectangle "外卖点餐与配送系统" {
+
+  package "顾客功能" {
+    usecase "查询店铺与菜品" as UC_Search
+    usecase "管理购物车与地址" as UC_CartAddress
+    usecase "提交普通或预约订单" as UC_Order
+    usecase "选择配送或自取" as UC_Method
+    usecase "支付" as UC_Pay
+    usecase "查询本人订单" as UC_MyOrder
+    usecase "按规则取消或申请退款" as UC_Cancel
+    usecase "申请修改本次配送地址" as UC_ChangeAddress
+    usecase "报告未成功取餐" as UC_PickupDispute
+  }
+
+  package "商家功能" {
+    usecase "管理本店与营业状态" as UC_Store
+    usecase "管理菜品、价格、库存与优惠" as UC_Product
+    usecase "设置是否开放预约" as UC_Reservation
+    usecase "查询本店子订单" as UC_ShopOrder
+    usecase "接单或拒单" as UC_Accept
+    usecase "标记出餐或自取完成" as UC_Ready
+    usecase "查看本店统计" as UC_ShopStats
+  }
+
+  package "配送功能" {
+    usecase "查看本人配送任务" as UC_Task
+    usecase "确认取餐" as UC_RiderPickup
+    usecase "确认送达" as UC_Deliver
+    usecase "上报配送异常" as UC_DeliveryIssue
+  }
+
+  package "平台管理功能" {
+    usecase "管理商家与配送人员" as UC_Accounts
+    usecase "分配或改派配送任务" as UC_Assign
+    usecase "处理退款" as UC_Refund
+    usecase "协调订单、配送及自取异常" as UC_HandleIssue
+    usecase "查询平台统计与操作日志" as UC_AdminStats
+  }
+}
+
+Customer --> UC_Search
+Customer --> UC_CartAddress
+Customer --> UC_Order
+Customer --> UC_Method
+Customer --> UC_Pay
+Customer --> UC_MyOrder
+Customer --> UC_Cancel
+Customer --> UC_ChangeAddress
+Customer --> UC_PickupDispute
+
+Merchant --> UC_Store
+Merchant --> UC_Product
+Merchant --> UC_Reservation
+Merchant --> UC_ShopOrder
+Merchant --> UC_Accept
+Merchant --> UC_Ready
+Merchant --> UC_ShopStats
+
+Rider --> UC_Task
+Rider --> UC_RiderPickup
+Rider --> UC_Deliver
+Rider --> UC_DeliveryIssue
+
+Admin --> UC_Accounts
+Admin --> UC_Assign
+Admin --> UC_Refund
+Admin --> UC_HandleIssue
+Admin --> UC_AdminStats
+
+Merchant --> UC_Task
+Merchant --> UC_RiderPickup
+Merchant --> UC_Deliver
+
+@enduml
