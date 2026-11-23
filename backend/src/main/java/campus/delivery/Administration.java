@@ -6,10 +6,10 @@ final class Administration {
   private Administration() {}
 
   static Object account(Operation op, Actor actor, Params params) throws SQLException {
-    actor.require("admin");
+    actor.require(Actor.ADMIN);
     String target = params.id();
     Sql.Row user = op.sql().need("演示账号", "SELECT id,role FROM account WHERE id=?", target);
-    if ("admin".equals(user.text("role"))) {
+    if (Actor.ADMIN.equals(user.text("role"))) {
       throw Problem.conflict("管理员演示账号不能停用");
     }
     boolean enabled = params.flag("active", true);

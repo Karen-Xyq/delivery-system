@@ -9,6 +9,7 @@ const files = (await readdir(sourceRoot, { recursive: true }))
   .filter(name => name.endsWith('.java'))
   .sort();
 let total = 0;
+let totalWithoutTextBlocks = 0;
 for (const file of files) {
   const source = await readFile(resolve(sourceRoot, file), 'utf8');
   const withoutComments = source.replace(javaTokens, token => {
@@ -18,7 +19,11 @@ for (const file of files) {
     return token;
   });
   const lines = withoutComments.split(/\r?\n/).filter(line => line.trim()).length;
+  const withoutTextBlocks = withoutComments.replace(javaTokens, token =>
+    token.startsWith('"""') ? token.replace(/[^\r\n]/g, '') : token);
+  totalWithoutTextBlocks += withoutTextBlocks.split(/\r?\n/).filter(line => line.trim()).length;
   total += lines;
   console.log(`${file}  ${lines}`);
 }
 console.log(`TOTAL (${files.length} files)  ${total}`);
+console.log(`TOTAL excluding text blocks (including embedded SQL)  ${totalWithoutTextBlocks}`);

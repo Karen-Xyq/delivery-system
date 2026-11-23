@@ -37,13 +37,18 @@ final class Database {
       statement.execute("PRAGMA busy_timeout = 5000");
       return connection;
     } catch (SQLException exception) {
-      connection.close();
+      try {
+        connection.close();
+      } catch (SQLException closeError) {
+        exception.addSuppressed(closeError);
+      }
       throw exception;
     }
   }
 
   <T> T transaction(Work<T> work) throws SQLException {
-    try (Connection connection = connect(); var transaction = connection.createStatement()) {
+    try (Connection connection = connect();
+        var transaction = connection.createStatement()) {
       transaction.execute("BEGIN IMMEDIATE");
       try {
         T result = work.run(new Sql(connection));

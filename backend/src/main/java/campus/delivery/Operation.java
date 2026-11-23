@@ -44,7 +44,8 @@ record Operation(Sql sql, long now) {
 
   void move(Actor actor, RowPair pair, Stage next, String reason) throws SQLException {
     String subId = pair.sub().text("id");
-    int updated = sql.exec("""
+    int updated = sql.exec(
+        """
         UPDATE shop_order SET status = ?, reason = ?,
           picked_at = CASE WHEN ? = 'PICKED_UP' THEN ? ELSE picked_at END,
           completed_at = CASE WHEN ? = 'COMPLETE' THEN ? ELSE completed_at END
@@ -68,7 +69,8 @@ record Operation(Sql sql, long now) {
 
   void message(String recipient, String content, String orderId, String uniqueKey)
       throws SQLException {
-    int inserted = sql.exec("""
+    int inserted = sql.exec(
+        """
         INSERT INTO message(recipient,text,order_id,at,unique_key) VALUES (?,?,?,?,?)
         ON CONFLICT(recipient,unique_key) DO NOTHING
         """, recipient, content, orderId, now, uniqueKey);

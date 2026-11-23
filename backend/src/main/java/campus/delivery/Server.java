@@ -10,6 +10,7 @@ import java.security.SecureRandom;
 import java.sql.SQLException;
 import java.time.Duration;
 import java.util.Base64;
+import java.util.Comparator;
 import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -132,7 +133,7 @@ final class Server implements AutoCloseable {
     }
     if (sessions.size() >= SESSION_LIMIT) {
       String oldest = sessions.entrySet().stream()
-          .min(Map.Entry.comparingByValue((first, second) -> Long.compare(first.expires(), second.expires())))
+          .min(Map.Entry.comparingByValue(Comparator.comparingLong(Session::expires)))
           .orElseThrow().getKey();
       sessions.remove(oldest);
     }
@@ -191,8 +192,9 @@ final class Server implements AutoCloseable {
     long length = Math.max(0, connection.getContentLengthLong());
     String filename = relative.toLowerCase(Locale.ROOT);
     exchange.getResponseHeaders().set("Content-Type", mime(filename));
-    exchange.getResponseHeaders().set("Cache-Control",
-        filename.endsWith(".html") || filename.endsWith(".js") ? "no-cache" : "public, max-age=3600");
+    String cacheControl = filename.endsWith(".html") || filename.endsWith(".js")
+        ? "no-cache" : "public, max-age=3600";
+    exchange.getResponseHeaders().set("Cache-Control", cacheControl);
     try (var input = connection.getInputStream()) {
       exchange.sendResponseHeaders(200, length);
       try (var body = exchange.getResponseBody()) {
@@ -216,7 +218,8 @@ final class Server implements AutoCloseable {
     };
   }
 
-  private static void respond(HttpExchange exchange, int status, Object payload) throws IOException {
+  private static void respond(HttpExchange exchange, int status, Object payload)
+      throws IOException {
     byte[] bytes = Json.stringify(payload).getBytes(StandardCharsets.UTF_8);
     exchange.getResponseHeaders().set("Content-Type", "application/json; charset=utf-8");
     exchange.getResponseHeaders().set("Cache-Control", "no-store");

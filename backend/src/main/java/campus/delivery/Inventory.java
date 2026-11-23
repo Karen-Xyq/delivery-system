@@ -18,7 +18,8 @@ final class Inventory {
   }
 
   private static long held(Operation op, String productId, String day) throws SQLException {
-    return op.sql().need("库存", """
+    return op.sql().need("库存",
+        """
         SELECT COALESCE(SUM(quantity),0) AS held FROM stock_hold
         WHERE product_id = ? AND service_day = ? AND released = 0
         """, productId, day).number("held");
@@ -27,7 +28,8 @@ final class Inventory {
   static void setAvailable(Operation op, String productId, int available) throws SQLException {
     String day = op.today();
     long capacity = available + held(op, productId, day);
-    op.sql().exec("""
+    op.sql().exec(
+        """
         INSERT INTO daily_inventory(product_id,service_day,capacity) VALUES (?,?,?)
         ON CONFLICT(product_id,service_day) DO UPDATE SET capacity = excluded.capacity
         """, productId, day, capacity);
@@ -49,11 +51,13 @@ final class Inventory {
       int quantity = (int) line.number("quantity");
       check(op, product, quantity, day);
       long capacity = product.number(day.equals(op.today()) ? "daily_capacity" : "future_capacity");
-      op.sql().exec("""
+      op.sql().exec(
+          """
           INSERT INTO daily_inventory(product_id,service_day,capacity) VALUES (?,?,?)
           ON CONFLICT(product_id,service_day) DO NOTHING
           """, product.text("id"), day, capacity);
-      op.sql().exec("""
+      op.sql().exec(
+          """
           INSERT INTO stock_hold(sub_id,product_id,service_day,quantity) VALUES (?,?,?,?)
           """, subId, product.text("id"), day, quantity);
     }

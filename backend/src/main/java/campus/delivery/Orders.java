@@ -12,12 +12,12 @@ import java.util.Map;
 import java.util.Set;
 
 final class Orders {
-  private static final long PAYMENT_WINDOW = 15 * MINUTE;
+  static final long PAYMENT_WINDOW = 15 * MINUTE;
 
   private Orders() {}
 
   static String create(Operation op, Actor actor, Params params) throws SQLException {
-    actor.require("customer");
+    actor.require(Actor.CUSTOMER);
     String request = params.required("request", 80, "提交编号");
     Sql.Row existing = op.sql().first("SELECT id FROM order_header WHERE owner=? AND request_key=?",
         actor.id(), request);
@@ -27,7 +27,7 @@ final class Orders {
     String mode = params.text("mode", 10);
     Problem.require(Set.of("delivery", "pickup").contains(mode), "请选择配送或自取");
     Long scheduled = reservation(op, params);
-    Sql.Row address = "delivery".equals(mode)
+    final Sql.Row address = "delivery".equals(mode)
         ? Shopping.ownedAddress(op, actor, params.required("address", 80, "配送地址")) : null;
     List<CartLine> cart = selectedLines(op, actor);
     Problem.require(!cart.isEmpty(), "请选择要下单的菜品");
@@ -38,10 +38,12 @@ final class Orders {
     }
     String orderId = Operation.id("O");
     long total = quotes.stream().mapToLong(Quote::total).sum();
-    op.sql().exec("""
+    op.sql().exec(
+        """
         INSERT INTO order_header(id,owner,request_key,created,scheduled,mode,note,total)
         VALUES (?,?,?,?,?,?,?,?)
-        """, orderId, actor.id(), request, op.now(), scheduled, mode, params.text("note", 200), total);
+        """, orderId, actor.id(), request, op.now(), scheduled, mode,
+        params.text("note", 200), total);
     if (address != null) {
       op.sql().exec("INSERT INTO order_address VALUES (?,?,?,?,?)", orderId, address.text("name"),
           address.text("phone"), address.text("detail"), address.text("note"));
@@ -60,7 +62,8 @@ final class Orders {
       return null;
     }
     try {
-      long time = LocalDateTime.parse(value).atZone(Operation.CAMPUS_ZONE).toInstant().toEpochMilli();
+      long time = LocalDateTime.parse(value)
+          .atZone(Operation.CAMPUS_ZONE).toInstant().toEpochMilli();
       Problem.require(time > op.now() && time <= op.now() + 7 * 24 * 60 * MINUTE,
           "预约时间须在未来 7 天内");
       return time;
@@ -112,15 +115,17 @@ final class Orders {
   private static void saveQuote(Operation op, Actor actor, String orderId, Quote quote)
       throws SQLException {
     String subId = Operation.id("S");
-    op.sql().exec("""
+    op.sql().exec(
+        """
         INSERT INTO shop_order(id,order_id,shop_id,shop_name,goods,fee,discount,total,status)
         VALUES (?,?,?,?,?,?,?,?,'UNPAID')
         """, subId, orderId, quote.shop(), quote.name(), quote.goods(), quote.fee(),
         quote.discount(), quote.total());
     for (CartLine line : quote.lines()) {
-      Sql.Row p = line.product();
-      op.sql().exec("INSERT INTO order_line VALUES (?,?,?,?,?,?,?)", subId, p.text("id"),
-          p.text("name"), p.number("price"), line.quantity(), p.text("image"), p.text("description"));
+      Sql.Row product = line.product();
+      op.sql().exec("INSERT INTO order_line VALUES (?,?,?,?,?,?,?)", subId, product.text("id"),
+          product.text("name"), product.number("price"), line.quantity(), product.text("image"),
+          product.text("description"));
     }
     op.event(actor, subId, Stage.UNPAID, "");
   }
@@ -154,7 +159,8 @@ final class Orders {
       if (!(scheduled == null ? shop.flag("open") : shop.flag("reserve"))) {
         throw Problem.conflict(shop.text("name") + "当前无法受理");
       }
-      List<Sql.Row> lines = op.sql().rows("SELECT * FROM order_line WHERE sub_id=?", sub.text("id"));
+      List<Sql.Row> lines = op.sql().rows(
+          "SELECT * FROM order_line WHERE sub_id=?", sub.text("id"));
       if (success) {
         Inventory.commit(op, sub.text("id"), lines, serviceDay);
       } else {
@@ -206,7 +212,7 @@ final class Orders {
   }
 
   static Sql.Row ownedOrder(Operation op, Actor actor, String id) throws SQLException {
-    actor.require("customer");
+    actor.require(Actor.CUSTOMER);
     return op.sql().need("本人订单", "SELECT * FROM order_header WHERE id=? AND owner=?",
         id, actor.id());
   }

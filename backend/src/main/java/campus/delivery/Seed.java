@@ -22,7 +22,10 @@ final class Seed {
       addProduct(sql, product);
     }
     for (Params address : entries(sample, "addresses")) {
-      sql.exec("INSERT INTO address_book (id, owner, name, phone, detail, note) VALUES (?,?,?,?,?,?)",
+      sql.exec(
+          """
+          INSERT INTO address_book (id, owner, name, phone, detail, note) VALUES (?,?,?,?,?,?)
+          """,
           address.id(), address.text("owner", 80), address.text("name", 30),
           address.text("phone", 11), address.text("detail", 200), address.text("note", 200));
     }
@@ -30,7 +33,8 @@ final class Seed {
   }
 
   private static void addShop(Sql sql, Params shop) throws SQLException {
-    sql.exec("""
+    sql.exec(
+        """
         INSERT INTO shop (id,name,rating,sales,distance,fee,minimum,open,reserve,hours,
           discount,threshold,category,image,address,description)
         VALUES (?,?,?,?,?,?,?,1,1,?,?,?,?,?,?,?)
@@ -42,7 +46,8 @@ final class Seed {
   }
 
   private static void addProduct(Sql sql, Params product) throws SQLException {
-    sql.exec("""
+    sql.exec(
+        """
         INSERT INTO product (id,shop_id,name,price,daily_capacity,future_capacity,
           category,description,image,listed)
         VALUES (?,?,?,?,?,?,?,?,?,1)

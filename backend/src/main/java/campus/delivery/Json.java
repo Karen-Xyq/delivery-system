@@ -214,7 +214,7 @@ final class Json {
     }
 
     private Object number() {
-      int start = cursor;
+      final int start = cursor;
       take('-');
       if (!take('0')) {
         digits();

@@ -8,7 +8,7 @@ final class Fulfillment {
 
   static Object merchant(Operation op, Actor actor, String action, Params params)
       throws SQLException {
-    actor.require("merchant");
+    actor.require(Actor.MERCHANT);
     var pair = op.suborder(params.id(), params.subId());
     actor.checkShop(pair.sub().text("shop_id"));
     String orderId = pair.header().text("id");
@@ -51,7 +51,8 @@ final class Fulfillment {
   }
 
   private static void chooseDefaultRider(Operation op, Operation.RowPair pair) throws SQLException {
-    Sql.Row rider = op.sql().first("""
+    Sql.Row rider = op.sql().first(
+        """
         SELECT a.id, COUNT(task.id) AS pending FROM account a
         LEFT JOIN (
           SELECT t.id, t.rider FROM delivery_task t JOIN shop_order s ON s.id = t.sub_id
@@ -67,15 +68,16 @@ final class Fulfillment {
   }
 
   static Object reassign(Operation op, Actor actor, Params params) throws SQLException {
-    actor.require("admin");
+    actor.require(Actor.ADMIN);
     var pair = op.suborder(params.id(), params.subId());
     Stage stage = Stage.of(pair.sub());
-    if (!isDelivery(pair) || !Set.of(Stage.READY, Stage.ON_ROUTE, Stage.EXCEPTION).contains(stage)) {
+    if (!isDelivery(pair)
+        || !Set.of(Stage.READY, Stage.ON_ROUTE, Stage.EXCEPTION).contains(stage)) {
       throw Problem.conflict("当前状态不能分配配送员");
     }
     String riderId = params.required("rider", 80, "配送员");
     Actor rider = Actor.authenticate(op.sql(), riderId);
-    rider.require("rider");
+    rider.require(Actor.RIDER);
     String reason = params.reason();
     if (stage == Stage.EXCEPTION) {
       ensureNoRefund(op, pair);
@@ -107,9 +109,10 @@ final class Fulfillment {
   }
 
   static Object rider(Operation op, Actor actor, String action, Params params) throws SQLException {
-    actor.require("rider");
+    actor.require(Actor.RIDER);
     String taskId = params.required("task", 80, "配送任务编号");
-    Sql.Row task = op.sql().need("配送任务", """
+    Sql.Row task = op.sql().need("配送任务",
+        """
         SELECT t.*, s.order_id FROM delivery_task t JOIN shop_order s ON s.id=t.sub_id
         WHERE t.id=? AND t.valid=1 AND t.rider=?
         """, taskId, actor.id());
@@ -142,7 +145,7 @@ final class Fulfillment {
   }
 
   static Object dispute(Operation op, Actor actor, Params params) throws SQLException {
-    actor.require("customer");
+    actor.require(Actor.CUSTOMER);
     var pair = op.suborder(params.id(), params.subId());
     actor.checkOwner(pair.header().text("owner"));
     Stage.of(pair.sub()).require(Stage.PICKED_UP);
@@ -157,7 +160,7 @@ final class Fulfillment {
   }
 
   static Object resolve(Operation op, Actor actor, Params params) throws SQLException {
-    actor.require("admin");
+    actor.require(Actor.ADMIN);
     var pair = op.suborder(params.id(), params.subId());
     String reason = params.reason();
     String next = params.required("next", 20, "处理结果");

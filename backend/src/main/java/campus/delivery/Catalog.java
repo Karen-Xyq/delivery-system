@@ -19,7 +19,7 @@ final class Catalog {
   }
 
   static String saveProduct(Operation op, Actor actor, Params params) throws SQLException {
-    actor.require("merchant");
+    actor.require(Actor.MERCHANT);
     String id = params.text("id", 80);
     String name = params.required("name", 60, "菜品名称");
     int price = params.integer("price", 0, 10_000_000);
@@ -30,7 +30,8 @@ final class Catalog {
     boolean listed = params.flag("listed", true);
     if (id.isEmpty()) {
       id = Operation.id("P");
-      op.sql().exec("""
+      op.sql().exec(
+          """
           INSERT INTO product (id,shop_id,name,price,daily_capacity,
             future_capacity,category,description,image,listed)
           VALUES (?,?,?,?,?,?,?,?,?,?)
@@ -43,7 +44,8 @@ final class Catalog {
       if (params.integer("expectedStock", 0, 100_000, existingStock) != existingStock) {
         throw Problem.conflict("库存已变化，请重新打开菜品编辑");
       }
-      long highestHold = op.sql().need("库存", """
+      long highestHold = op.sql().need("库存",
+          """
           SELECT COALESCE(MAX(h.amount),0) AS max_hold FROM (
             SELECT SUM(quantity) AS amount FROM stock_hold
             WHERE product_id = ? AND released = 0 AND service_day > ?
@@ -51,7 +53,8 @@ final class Catalog {
           ) AS h
           """, id, op.today()).number("max_hold");
       Problem.require(futureStock >= highestHold, "预约库存不能低于已占用数量");
-      op.sql().exec("""
+      op.sql().exec(
+          """
           UPDATE product SET name=?,price=?,future_capacity=?,category=?,description=?,listed=?
           WHERE id=?
           """, name, price, futureStock, category, description, listed ? 1 : 0, id);
@@ -62,7 +65,7 @@ final class Catalog {
   }
 
   static String saveShop(Operation op, Actor actor, Params params) throws SQLException {
-    actor.require("merchant");
+    actor.require(Actor.MERCHANT);
     Sql.Row old = shop(op, actor.shop());
     String hours = params.has("hours") ? params.text("hours", 20) : old.text("hours");
     validateHours(hours);

@@ -17,7 +17,8 @@ final class Refunds {
       throw Problem.conflict("未支付订单无需退款");
     }
     String id = Operation.id("F");
-    op.sql().exec("""
+    op.sql().exec(
+        """
         INSERT INTO refund(id,sub_id,payment_id,amount,status,reason,created)
         VALUES (?,?,?,?,'PENDING',?,?)
         """, id, subId, payment.text("id"), pair.sub().number("total"), reason, op.now());
@@ -27,9 +28,10 @@ final class Refunds {
   }
 
   static Object process(Operation op, Actor actor, Params params) throws SQLException {
-    actor.require("admin");
+    actor.require(Actor.ADMIN);
     String id = params.required("refund", 80, "退款单编号");
-    Sql.Row refund = op.sql().need("退款单", """
+    Sql.Row refund = op.sql().need("退款单",
+        """
         SELECT r.*, s.order_id, p.amount AS paid_amount FROM refund r
         JOIN shop_order s ON s.id=r.sub_id JOIN payment p ON p.id=r.payment_id
         WHERE r.id=?
@@ -40,7 +42,8 @@ final class Refunds {
     String reason = params.reason();
     boolean success = !params.flag("failure", false);
     if (success) {
-      long refunded = op.sql().need("账款", """
+      long refunded = op.sql().need("账款",
+          """
           SELECT COALESCE(SUM(amount),0) AS amount FROM refund
           WHERE payment_id=? AND status='SUCCESS'
           """, refund.text("payment_id")).number("amount");

@@ -59,7 +59,11 @@ final class Sql {
       }
       return query;
     } catch (SQLException exception) {
-      query.close();
+      try {
+        query.close();
+      } catch (SQLException closeError) {
+        exception.addSuppressed(closeError);
+      }
       throw exception;
     }
   }

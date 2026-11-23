@@ -10,8 +10,9 @@ import java.util.Map;
 final class OrderSearch {
   private OrderSearch() {}
 
-  static List<Map<String, Object>> find(Operation op, Actor actor, Params params) throws SQLException {
-    if (!actor.is("customer") && !actor.is("admin")) {
+  static List<Map<String, Object>> find(Operation op, Actor actor, Params params)
+      throws SQLException {
+    if (!actor.is(Actor.CUSTOMER) && !actor.is(Actor.ADMIN)) {
       throw Problem.forbidden();
     }
     Long from = boundary(params.text("start", 10), false);
@@ -22,9 +23,10 @@ final class OrderSearch {
         "筛选范围起点不能超过终点");
     String keyword = params.text("keyword", 80);
     String status = params.text("status", 20);
-    String owner = actor.is("customer") ? actor.id() : null;
+    String owner = actor.is(Actor.CUSTOMER) ? actor.id() : null;
     List<Map<String, Object>> result = new ArrayList<>();
-    for (Sql.Row order : op.sql().rows("""
+    for (Sql.Row order : op.sql().rows(
+        """
         SELECT h.* FROM order_header h
         WHERE (? IS NULL OR h.owner=?) AND h.total BETWEEN ? AND ?
           AND (? IS NULL OR h.created>=?) AND (? IS NULL OR h.created<?)

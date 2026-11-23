@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project name="campus-delivery" default="desktop" basedir=".">
+  <target name="checkstyle" description="Check backend Java against the bundled Google rules">
+    <exec executable="node" failonerror="true">
+      <arg value="tools/check-java-style.mjs"/>
+    </exec>
+  </target>
   <target name="compile">
     <mkdir dir="out/classes/campus/delivery"/>
     <pathconvert property="main.sources" pathsep="${line.separator}">

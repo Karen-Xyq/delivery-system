@@ -8,7 +8,7 @@ final class Shopping {
   private Shopping() {}
 
   static Object updateCart(Operation op, Actor actor, Params params) throws SQLException {
-    actor.require("customer");
+    actor.require(Actor.CUSTOMER);
     Sql.Row product = Catalog.product(op, params.id());
     Sql.Row old = op.sql().first("SELECT * FROM cart WHERE owner = ? AND product_id = ?",
         actor.id(), product.text("id"));
@@ -21,7 +21,8 @@ final class Shopping {
       if (!product.flag("listed") && (old == null || quantity > old.number("quantity"))) {
         throw Problem.conflict("该菜品已下架");
       }
-      op.sql().exec("""
+      op.sql().exec(
+          """
           INSERT INTO cart(owner,product_id,quantity,quoted_price,selected) VALUES (?,?,?,?,1)
           ON CONFLICT(owner,product_id) DO UPDATE SET quantity = excluded.quantity
           """, actor.id(), params.id(), quantity, product.number("price"));
@@ -30,7 +31,7 @@ final class Shopping {
   }
 
   static Object selectCart(Operation op, Actor actor, Params params) throws SQLException {
-    actor.require("customer");
+    actor.require(Actor.CUSTOMER);
     int selected = params.flag("selected", true) ? 1 : 0;
     if (params.has("id")) {
       op.sql().exec("UPDATE cart SET selected=? WHERE owner=? AND product_id=?",
@@ -42,13 +43,13 @@ final class Shopping {
   }
 
   static Object clearCart(Operation op, Actor actor) throws SQLException {
-    actor.require("customer");
+    actor.require(Actor.CUSTOMER);
     op.sql().exec("DELETE FROM cart WHERE owner=?", actor.id());
     return null;
   }
 
   static Object confirmPrices(Operation op, Actor actor, Params params) throws SQLException {
-    actor.require("customer");
+    actor.require(Actor.CUSTOMER);
     Map<String, Object> expected = Json.asObject(params.values().get("prices"));
     Problem.require(!expected.isEmpty() && expected.size() <= 150, "没有需要确认的菜品");
     for (var entry : expected.entrySet()) {
@@ -65,7 +66,7 @@ final class Shopping {
   }
 
   static Object favorite(Operation op, Actor actor, Params params) throws SQLException {
-    actor.require("customer");
+    actor.require(Actor.CUSTOMER);
     String id = Catalog.shop(op, params.id()).text("id");
     int removed = op.sql().exec("DELETE FROM favorite WHERE owner=? AND shop_id=?", actor.id(), id);
     if (removed == 0) {
@@ -75,7 +76,7 @@ final class Shopping {
   }
 
   static Object address(Operation op, Actor actor, Params params) throws SQLException {
-    actor.require("customer");
+    actor.require(Actor.CUSTOMER);
     String id = params.text("id", 80);
     String name = params.required("name", 30, "联系人");
     String phone = params.required("phone", 11, "手机号");
@@ -101,7 +102,7 @@ final class Shopping {
   }
 
   static Object deleteAddress(Operation op, Actor actor, Params params) throws SQLException {
-    actor.require("customer");
+    actor.require(Actor.CUSTOMER);
     String id = ownedAddress(op, actor, params.id()).text("id");
     op.sql().exec("DELETE FROM address_book WHERE id=?", id);
     op.audit(actor, "删除常用地址", id, "", "成功");
@@ -110,8 +111,9 @@ final class Shopping {
 
   static Map<String, Object> cartView(Operation op, Actor actor) throws SQLException {
     Map<String, Object> result = new LinkedHashMap<>();
-    if (actor.is("customer")) {
-      result.put(actor.id(), op.sql().rows("""
+    if (actor.is(Actor.CUSTOMER)) {
+      result.put(actor.id(), op.sql().rows(
+          """
           SELECT product_id AS id, quantity AS qty, quoted_price AS price, selected
           FROM cart WHERE owner = ? ORDER BY rowid
           """, actor.id()).stream().map(row -> row.output("selected")).toList());

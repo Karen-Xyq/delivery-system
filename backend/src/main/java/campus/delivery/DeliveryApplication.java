@@ -35,7 +35,8 @@ final class DeliveryApplication {
         Housekeeping.tick(op);
         Object result = apply(op, actor, action, params);
         revise(sql);
-        return Json.object("result", result, "state", Views.state(Operation.open(sql, clock), actor));
+        return Json.object("result", result,
+            "state", Views.state(Operation.open(sql, clock), actor));
       });
     } catch (Problem problem) {
       if (problem.status() == 401) {
@@ -76,30 +77,31 @@ final class DeliveryApplication {
     sql.exec("UPDATE settings SET revision=revision+1 WHERE id=1");
   }
 
-  private static Object apply(Operation op, Actor actor, String action, Params p)
+  private static Object apply(Operation op, Actor actor, String action, Params params)
       throws SQLException {
     return switch (action) {
-      case "cart" -> Shopping.updateCart(op, actor, p);
-      case "selectCart" -> Shopping.selectCart(op, actor, p);
+      case "cart" -> Shopping.updateCart(op, actor, params);
+      case "selectCart" -> Shopping.selectCart(op, actor, params);
       case "clearCart" -> Shopping.clearCart(op, actor);
-      case "confirmPrices" -> Shopping.confirmPrices(op, actor, p);
-      case "favorite" -> Shopping.favorite(op, actor, p);
-      case "address" -> Shopping.address(op, actor, p);
-      case "deleteAddress" -> Shopping.deleteAddress(op, actor, p);
-      case "create" -> Orders.create(op, actor, p);
-      case "pay" -> Orders.pay(op, actor, p);
-      case "cancel" -> Orders.cancel(op, actor, p);
-      case "accept", "reject", "ready", "pickupConfirm" -> Fulfillment.merchant(op, actor, action, p);
-      case "take", "deliver", "exception" -> Fulfillment.rider(op, actor, action, p);
-      case "dispute" -> Fulfillment.dispute(op, actor, p);
-      case "resolve" -> Fulfillment.resolve(op, actor, p);
-      case "reassign" -> Fulfillment.reassign(op, actor, p);
-      case "refund" -> Refunds.process(op, actor, p);
-      case "product" -> Catalog.saveProduct(op, actor, p);
-      case "shop" -> Catalog.saveShop(op, actor, p);
+      case "confirmPrices" -> Shopping.confirmPrices(op, actor, params);
+      case "favorite" -> Shopping.favorite(op, actor, params);
+      case "address" -> Shopping.address(op, actor, params);
+      case "deleteAddress" -> Shopping.deleteAddress(op, actor, params);
+      case "create" -> Orders.create(op, actor, params);
+      case "pay" -> Orders.pay(op, actor, params);
+      case "cancel" -> Orders.cancel(op, actor, params);
+      case "accept", "reject", "ready", "pickupConfirm" ->
+          Fulfillment.merchant(op, actor, action, params);
+      case "take", "deliver", "exception" -> Fulfillment.rider(op, actor, action, params);
+      case "dispute" -> Fulfillment.dispute(op, actor, params);
+      case "resolve" -> Fulfillment.resolve(op, actor, params);
+      case "reassign" -> Fulfillment.reassign(op, actor, params);
+      case "refund" -> Refunds.process(op, actor, params);
+      case "product" -> Catalog.saveProduct(op, actor, params);
+      case "shop" -> Catalog.saveShop(op, actor, params);
       case "readMessages" -> Administration.readMessages(op, actor);
-      case "account" -> Administration.account(op, actor, p);
-      case "advance" -> Housekeeping.advance(op, actor, p);
+      case "account" -> Administration.account(op, actor, params);
+      case "advance" -> Housekeeping.advance(op, actor, params);
       default -> throw new Problem(400, "UNKNOWN_ACTION", "未知操作");
     };
   }

@@ -4,9 +4,16 @@ import java.nio.file.Path;
 import java.time.Clock;
 import java.util.concurrent.CountDownLatch;
 
+/** 校园点餐配送服务的启动入口. */
 public final class Main {
   private Main() {}
 
+  /**
+   * 启动本地服务，等待桌面窗口关闭或进程退出.
+   *
+   * @param arguments 可选的监听端口、数据库路径和 {@code --desktop} 标志
+   * @throws Exception 初始化或运行服务失败，或等待期间线程被中断
+   */
   public static void main(String[] arguments) throws Exception {
     int port = arguments.length > 0 ? Integer.parseInt(arguments[0]) : 8780;
     Path data = Path.of(arguments.length > 1 ? arguments[1] : "data/campus.db");
