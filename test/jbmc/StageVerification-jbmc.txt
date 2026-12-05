@@ -1,0 +1,413 @@
+JBMC version 6.6.0 (cbmc-6.6.0) 64-bit x86_64 windows
+Parsing ...
+Trying to load Java main class: campus.delivery.StageVerification
+Found Java main class: campus.delivery.StageVerification
+Converting
+Java: added 2355 String or Class constant symbols
+Generating GOTO Program
+Running GOTO functions transformation passes
+Running with 16 object bits, 48 offset bits (default)
+Starting Bounded Model Checking
+Unwinding loop __CPROVER__start.0 iteration 1  thread 0
+Unwinding loop __CPROVER__start.0 iteration 2  thread 0
+Unwinding loop __CPROVER__start.0 iteration 3  thread 0
+Unwinding loop __CPROVER__start.0 iteration 4  thread 0
+Unwinding loop __CPROVER__start.0 iteration 5  thread 0
+Unwinding recursion java::campus.delivery.Stage.<clinit_wrapper> iteration 1
+Unwinding recursion java::campus.delivery.Stage.<clinit_wrapper> iteration 1
+Unwinding recursion java::campus.delivery.Stage.<clinit_wrapper> iteration 1
+Unwinding recursion java::campus.delivery.Stage.<clinit_wrapper> iteration 1
+Unwinding recursion java::campus.delivery.Stage.<clinit_wrapper> iteration 1
+Unwinding recursion java::campus.delivery.Stage.<clinit_wrapper> iteration 1
+Unwinding recursion java::campus.delivery.Stage.<clinit_wrapper> iteration 1
+Unwinding recursion java::campus.delivery.Stage.<clinit_wrapper> iteration 1
+Unwinding recursion java::campus.delivery.Stage.<clinit_wrapper> iteration 1
+Unwinding recursion java::campus.delivery.Stage.<clinit_wrapper> iteration 1
+Unwinding recursion java::campus.delivery.Stage.<clinit_wrapper> iteration 1
+Unwinding recursion java::campus.delivery.Stage.<clinit_wrapper> iteration 1
+Unwinding recursion java::campus.delivery.Stage.<clinit_wrapper> iteration 1
+Unwinding recursion java::campus.delivery.Stage.<clinit_wrapper> iteration 1
+Unwinding recursion java::campus.delivery.Stage.<clinit_wrapper> iteration 1
+Unwinding recursion java::campus.delivery.Stage.<clinit_wrapper> iteration 1
+Unwinding recursion java::campus.delivery.Stage.<clinit_wrapper> iteration 1
+Unwinding recursion java::campus.delivery.Stage.<clinit_wrapper> iteration 1
+Unwinding recursion java::campus.delivery.Stage.<clinit_wrapper> iteration 1
+Unwinding recursion java::campus.delivery.Stage.<clinit_wrapper> iteration 1
+Unwinding recursion java::campus.delivery.Stage.<clinit_wrapper> iteration 1
+Unwinding recursion java::campus.delivery.Stage.<clinit_wrapper> iteration 1
+Unwinding recursion java::campus.delivery.Stage.<clinit_wrapper> iteration 1
+Unwinding recursion java::campus.delivery.Stage.<clinit_wrapper> iteration 1
+Unwinding recursion java::campus.delivery.Stage.<clinit_wrapper> iteration 1
+Unwinding recursion java::campus.delivery.Stage.<clinit_wrapper> iteration 1
+Unwinding recursion java::campus.delivery.Stage.<clinit_wrapper> iteration 1
+Unwinding recursion java::campus.delivery.Stage.<clinit_wrapper> iteration 1
+Unwinding recursion java::campus.delivery.Stage.<clinit_wrapper> iteration 1
+Unwinding recursion java::campus.delivery.Stage.<clinit_wrapper> iteration 1
+Unwinding recursion java::campus.delivery.Stage.<clinit_wrapper> iteration 1
+Unwinding recursion java::campus.delivery.Stage.<clinit_wrapper> iteration 1
+Unwinding recursion java::campus.delivery.Stage.<clinit_wrapper> iteration 1
+Unwinding recursion java::campus.delivery.Stage.<clinit_wrapper> iteration 1
+Unwinding recursion java::campus.delivery.Stage.<clinit_wrapper> iteration 1
+Unwinding recursion java::campus.delivery.Stage.<clinit_wrapper> iteration 1
+Unwinding recursion java::campus.delivery.Stage.<clinit_wrapper> iteration 1
+Unwinding recursion java::campus.delivery.Stage.<clinit_wrapper> iteration 1
+Unwinding recursion java::campus.delivery.Stage.<clinit_wrapper> iteration 1
+Unwinding recursion java::campus.delivery.Stage.<clinit_wrapper> iteration 1
+Unwinding recursion java::campus.delivery.Stage.<clinit_wrapper> iteration 1
+Unwinding recursion java::campus.delivery.Stage.<clinit_wrapper> iteration 1
+Unwinding recursion java::campus.delivery.Stage.<clinit_wrapper> iteration 1
+Unwinding recursion java::campus.delivery.Stage.<clinit_wrapper> iteration 1
+Unwinding recursion java::campus.delivery.Stage.<clinit_wrapper> iteration 1
+Unwinding recursion java::campus.delivery.Stage.<clinit_wrapper> iteration 1
+Unwinding recursion java::campus.delivery.Stage.<clinit_wrapper> iteration 1
+Unwinding loop java::array[reference].clone:()Ljava/lang/Object;.0 iteration 1  thread 0
+Unwinding loop java::array[reference].clone:()Ljava/lang/Object;.0 iteration 2  thread 0
+Unwinding loop java::array[reference].clone:()Ljava/lang/Object;.0 iteration 3  thread 0
+Unwinding loop java::array[reference].clone:()Ljava/lang/Object;.0 iteration 4  thread 0
+Unwinding loop java::array[reference].clone:()Ljava/lang/Object;.0 iteration 5  thread 0
+Unwinding loop java::array[reference].clone:()Ljava/lang/Object;.0 iteration 6  thread 0
+Unwinding loop java::array[reference].clone:()Ljava/lang/Object;.0 iteration 7  thread 0
+Unwinding loop java::array[reference].clone:()Ljava/lang/Object;.0 iteration 8  thread 0
+Unwinding loop java::array[reference].clone:()Ljava/lang/Object;.0 iteration 9  thread 0
+Unwinding loop java::array[reference].clone:()Ljava/lang/Object;.0 iteration 10  thread 0
+Unwinding loop java::array[reference].clone:()Ljava/lang/Object;.0 iteration 11  thread 0
+Unwinding recursion java::campus.delivery.StageVerification.<clinit_wrapper> iteration 1
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 1 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 2 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 3 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 4 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 5 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 6 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 7 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 8 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 9 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 10 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 11 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.1 iteration 1 file campus/delivery/StageVerification.java line 6 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 57 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 1 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 2 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 3 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 4 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 5 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 6 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 7 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 8 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 9 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 10 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 11 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.1 iteration 2 file campus/delivery/StageVerification.java line 6 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 57 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 1 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 2 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 3 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 4 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 5 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 6 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 7 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 8 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 9 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 10 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 11 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.1 iteration 3 file campus/delivery/StageVerification.java line 6 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 57 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 1 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 2 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 3 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 4 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 5 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 6 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 7 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 8 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 9 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 10 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 11 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.1 iteration 4 file campus/delivery/StageVerification.java line 6 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 57 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 1 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 2 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 3 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 4 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 5 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 6 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 7 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 8 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 9 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 10 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 11 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.1 iteration 5 file campus/delivery/StageVerification.java line 6 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 57 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 1 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 2 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 3 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 4 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 5 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 6 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 7 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 8 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 9 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 10 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 11 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.1 iteration 6 file campus/delivery/StageVerification.java line 6 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 57 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 1 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 2 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 3 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 4 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 5 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 6 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 7 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 8 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 9 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 10 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 11 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.1 iteration 7 file campus/delivery/StageVerification.java line 6 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 57 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 1 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 2 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 3 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 4 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 5 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 6 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 7 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 8 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 9 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 10 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 11 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.1 iteration 8 file campus/delivery/StageVerification.java line 6 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 57 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 1 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 2 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 3 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 4 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 5 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 6 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 7 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 8 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 9 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 10 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 11 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.1 iteration 9 file campus/delivery/StageVerification.java line 6 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 57 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 1 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 2 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 3 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 4 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 5 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 6 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 7 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 8 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 9 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 10 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 11 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.1 iteration 10 file campus/delivery/StageVerification.java line 6 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 57 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 1 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 2 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 3 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 4 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 5 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 6 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 7 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 8 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 9 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 10 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.0 iteration 11 file campus/delivery/StageVerification.java line 7 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 55 thread 0
+Unwinding loop java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.1 iteration 11 file campus/delivery/StageVerification.java line 6 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 57 thread 0
+Runtime Symex: 0.461801s
+size of program expression: 14638 steps
+simple slicing removed 0 assignments
+Generated 1865 VCC(s), 0 remaining after simplification
+Runtime Postprocess Equation: 0.0008192s
+
+** Results:
+[array-create-negative-size.1] Array size should be >= 0: SUCCESS
+[array-create-negative-size.2] Array size should be >= 0: SUCCESS
+[array-create-negative-size.3] Array size should be >= 0: SUCCESS
+[array-create-negative-size.4] Array size should be >= 0: SUCCESS
+[array-create-negative-size.5] Array size should be >= 0: SUCCESS
+[array-create-negative-size.6] Array size should be >= 0: SUCCESS
+[array-create-negative-size.7] Array size should be >= 0: SUCCESS
+[array-create-negative-size.8] Array size should be >= 0: SUCCESS
+[array-create-negative-size.9] Array size should be >= 0: SUCCESS
+function java::java.lang.StringBuilder.<init>:()V
+[java::java.lang.StringBuilder.<init>:()V.1] assertion: SUCCESS
+
+function java::java.lang.StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+[java::java.lang.StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;.1] assertion: SUCCESS
+[java::java.lang.StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;.2] assertion: SUCCESS
+[java::java.lang.StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;.3] assertion: SUCCESS
+[java::java.lang.StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;.4] assertion: SUCCESS
+[java::java.lang.StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;.5] assertion: SUCCESS
+[java::java.lang.StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;.6] assertion: SUCCESS
+
+function java::java.lang.StringBuilder.toString:()Ljava/lang/String;
+[java::java.lang.StringBuilder.toString:()Ljava/lang/String;.1] assertion: SUCCESS
+[java::java.lang.StringBuilder.toString:()Ljava/lang/String;.2] assertion: SUCCESS
+[java::java.lang.StringBuilder.toString:()Ljava/lang/String;.3] assertion: SUCCESS
+
+campus/delivery/Problem.java function java::campus.delivery.Problem.<init>:(ILjava/lang/String;Ljava/lang/String;)V
+[java::campus.delivery.Problem.<init>:(ILjava/lang/String;Ljava/lang/String;)V.null-pointer-exception.1] line 10 Null pointer check: SUCCESS
+[java::campus.delivery.Problem.<init>:(ILjava/lang/String;Ljava/lang/String;)V.null-pointer-exception.2] line 11 Null pointer check: SUCCESS
+[java::campus.delivery.Problem.<init>:(ILjava/lang/String;Ljava/lang/String;)V.null-pointer-exception.3] line 12 Null pointer check: SUCCESS
+
+campus/delivery/Problem.java function java::campus.delivery.Problem.conflict:(Ljava/lang/String;)Lcampus/delivery/Problem;
+[java::campus.delivery.Problem.conflict:(Ljava/lang/String;)Lcampus/delivery/Problem;.null-pointer-exception.1] line 38 Null pointer check: SUCCESS
+
+campus/delivery/Stage.java function java::campus.delivery.Stage.$values:()[Lcampus/delivery/Stage;
+[java::campus.delivery.Stage.$values:()[Lcampus/delivery/Stage;.array-create-negative-size.1] line 7 Array size should be >= 0: SUCCESS
+[java::campus.delivery.Stage.$values:()[Lcampus/delivery/Stage;.array-index-out-of-bounds-high.1] line 7 Array index should be < length: SUCCESS
+[java::campus.delivery.Stage.$values:()[Lcampus/delivery/Stage;.array-index-out-of-bounds-high.2] line 7 Array index should be < length: SUCCESS
+[java::campus.delivery.Stage.$values:()[Lcampus/delivery/Stage;.array-index-out-of-bounds-high.3] line 7 Array index should be < length: SUCCESS
+[java::campus.delivery.Stage.$values:()[Lcampus/delivery/Stage;.array-index-out-of-bounds-high.4] line 7 Array index should be < length: SUCCESS
+[java::campus.delivery.Stage.$values:()[Lcampus/delivery/Stage;.array-index-out-of-bounds-high.5] line 7 Array index should be < length: SUCCESS
+[java::campus.delivery.Stage.$values:()[Lcampus/delivery/Stage;.array-index-out-of-bounds-high.6] line 7 Array index should be < length: SUCCESS
+[java::campus.delivery.Stage.$values:()[Lcampus/delivery/Stage;.array-index-out-of-bounds-high.7] line 7 Array index should be < length: SUCCESS
+[java::campus.delivery.Stage.$values:()[Lcampus/delivery/Stage;.array-index-out-of-bounds-high.8] line 7 Array index should be < length: SUCCESS
+[java::campus.delivery.Stage.$values:()[Lcampus/delivery/Stage;.array-index-out-of-bounds-high.9] line 7 Array index should be < length: SUCCESS
+[java::campus.delivery.Stage.$values:()[Lcampus/delivery/Stage;.array-index-out-of-bounds-high.10] line 7 Array index should be < length: SUCCESS
+[java::campus.delivery.Stage.$values:()[Lcampus/delivery/Stage;.array-index-out-of-bounds-high.11] line 7 Array index should be < length: SUCCESS
+[java::campus.delivery.Stage.$values:()[Lcampus/delivery/Stage;.array-index-out-of-bounds-low.1] line 7 Array index should be >= 0: SUCCESS
+[java::campus.delivery.Stage.$values:()[Lcampus/delivery/Stage;.array-index-out-of-bounds-low.2] line 7 Array index should be >= 0: SUCCESS
+[java::campus.delivery.Stage.$values:()[Lcampus/delivery/Stage;.array-index-out-of-bounds-low.3] line 7 Array index should be >= 0: SUCCESS
+[java::campus.delivery.Stage.$values:()[Lcampus/delivery/Stage;.array-index-out-of-bounds-low.4] line 7 Array index should be >= 0: SUCCESS
+[java::campus.delivery.Stage.$values:()[Lcampus/delivery/Stage;.array-index-out-of-bounds-low.5] line 7 Array index should be >= 0: SUCCESS
+[java::campus.delivery.Stage.$values:()[Lcampus/delivery/Stage;.array-index-out-of-bounds-low.6] line 7 Array index should be >= 0: SUCCESS
+[java::campus.delivery.Stage.$values:()[Lcampus/delivery/Stage;.array-index-out-of-bounds-low.7] line 7 Array index should be >= 0: SUCCESS
+[java::campus.delivery.Stage.$values:()[Lcampus/delivery/Stage;.array-index-out-of-bounds-low.8] line 7 Array index should be >= 0: SUCCESS
+[java::campus.delivery.Stage.$values:()[Lcampus/delivery/Stage;.array-index-out-of-bounds-low.9] line 7 Array index should be >= 0: SUCCESS
+[java::campus.delivery.Stage.$values:()[Lcampus/delivery/Stage;.array-index-out-of-bounds-low.10] line 7 Array index should be >= 0: SUCCESS
+[java::campus.delivery.Stage.$values:()[Lcampus/delivery/Stage;.array-index-out-of-bounds-low.11] line 7 Array index should be >= 0: SUCCESS
+[java::campus.delivery.Stage.$values:()[Lcampus/delivery/Stage;.null-pointer-exception.1] line 7 Null pointer check: SUCCESS
+[java::campus.delivery.Stage.$values:()[Lcampus/delivery/Stage;.null-pointer-exception.2] line 7 Null pointer check: SUCCESS
+[java::campus.delivery.Stage.$values:()[Lcampus/delivery/Stage;.null-pointer-exception.3] line 7 Null pointer check: SUCCESS
+[java::campus.delivery.Stage.$values:()[Lcampus/delivery/Stage;.null-pointer-exception.4] line 7 Null pointer check: SUCCESS
+[java::campus.delivery.Stage.$values:()[Lcampus/delivery/Stage;.null-pointer-exception.5] line 7 Null pointer check: SUCCESS
+[java::campus.delivery.Stage.$values:()[Lcampus/delivery/Stage;.null-pointer-exception.6] line 7 Null pointer check: SUCCESS
+[java::campus.delivery.Stage.$values:()[Lcampus/delivery/Stage;.null-pointer-exception.7] line 7 Null pointer check: SUCCESS
+[java::campus.delivery.Stage.$values:()[Lcampus/delivery/Stage;.null-pointer-exception.8] line 7 Null pointer check: SUCCESS
+[java::campus.delivery.Stage.$values:()[Lcampus/delivery/Stage;.null-pointer-exception.9] line 7 Null pointer check: SUCCESS
+[java::campus.delivery.Stage.$values:()[Lcampus/delivery/Stage;.null-pointer-exception.10] line 7 Null pointer check: SUCCESS
+[java::campus.delivery.Stage.$values:()[Lcampus/delivery/Stage;.null-pointer-exception.11] line 7 Null pointer check: SUCCESS
+
+campus/delivery/Stage.java function java::campus.delivery.Stage.<clinit>:()V
+[java::campus.delivery.Stage.<clinit>:()V.null-pointer-exception.1] line 8 Null pointer check: SUCCESS
+[java::campus.delivery.Stage.<clinit>:()V.null-pointer-exception.2] line 8 Null pointer check: SUCCESS
+[java::campus.delivery.Stage.<clinit>:()V.null-pointer-exception.3] line 8 Null pointer check: SUCCESS
+[java::campus.delivery.Stage.<clinit>:()V.null-pointer-exception.4] line 8 Null pointer check: SUCCESS
+[java::campus.delivery.Stage.<clinit>:()V.null-pointer-exception.5] line 9 Null pointer check: SUCCESS
+[java::campus.delivery.Stage.<clinit>:()V.null-pointer-exception.6] line 9 Null pointer check: SUCCESS
+[java::campus.delivery.Stage.<clinit>:()V.null-pointer-exception.7] line 9 Null pointer check: SUCCESS
+[java::campus.delivery.Stage.<clinit>:()V.null-pointer-exception.8] line 9 Null pointer check: SUCCESS
+[java::campus.delivery.Stage.<clinit>:()V.null-pointer-exception.9] line 10 Null pointer check: SUCCESS
+[java::campus.delivery.Stage.<clinit>:()V.null-pointer-exception.10] line 10 Null pointer check: SUCCESS
+[java::campus.delivery.Stage.<clinit>:()V.null-pointer-exception.11] line 10 Null pointer check: SUCCESS
+
+campus/delivery/Stage.java function java::campus.delivery.Stage.<init>:(Ljava/lang/String;ILjava/lang/String;)V
+[java::campus.delivery.Stage.<init>:(Ljava/lang/String;ILjava/lang/String;)V.null-pointer-exception.1] line 17 Null pointer check: SUCCESS
+[java::campus.delivery.Stage.<init>:(Ljava/lang/String;ILjava/lang/String;)V.null-pointer-exception.2] line 18 Null pointer check: SUCCESS
+
+campus/delivery/Stage.java function java::campus.delivery.Stage.require:(Lcampus/delivery/Stage;)V
+[java::campus.delivery.Stage.require:(Lcampus/delivery/Stage;)V.null-pointer-exception.1] line 31 Null pointer check: SUCCESS
+
+campus/delivery/Stage.java function java::campus.delivery.Stage.values:()[Lcampus/delivery/Stage;
+[java::campus.delivery.Stage.values:()[Lcampus/delivery/Stage;.bad-dynamic-cast.1] line 7 Dynamic cast check: SUCCESS
+[java::campus.delivery.Stage.values:()[Lcampus/delivery/Stage;.null-pointer-exception.1] line 7 Null pointer check: SUCCESS
+
+campus/delivery/StageVerification.java function java::campus.delivery.StageVerification.<clinit>:()V
+[java::campus.delivery.StageVerification.<clinit>:()V.null-pointer-exception.1] line 3 Null pointer check: SUCCESS
+
+campus/delivery/StageVerification.java function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V
+[java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.1] line 5 no uncaught exception: SUCCESS
+[java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.array-index-out-of-bounds-high.1] line 6 Array index should be < length: SUCCESS
+[java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.array-index-out-of-bounds-low.1] line 6 Array index should be >= 0: SUCCESS
+[java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.null-pointer-exception.1] line 6 Null pointer check: SUCCESS
+[java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.null-pointer-exception.2] line 6 Null pointer check: SUCCESS
+[java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.array-index-out-of-bounds-high.2] line 7 Array index should be < length: SUCCESS
+[java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.array-index-out-of-bounds-low.2] line 7 Array index should be >= 0: SUCCESS
+[java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.null-pointer-exception.3] line 7 Null pointer check: SUCCESS
+[java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.null-pointer-exception.4] line 7 Null pointer check: SUCCESS
+[java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.null-pointer-exception.5] line 10 Null pointer check: SUCCESS
+[java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.assertion.1] line 15 assertion at file campus/delivery/StageVerification.java line 15 function java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V bytecode-index 53: SUCCESS
+[java::campus.delivery.StageVerification.main:([Ljava/lang/String;)V.null-pointer-exception.6] line 15 Null pointer check: SUCCESS
+
+java/lang/AssertionError.java function java::java.lang.AssertionError.<init>:(Ljava/lang/Object;)V
+[java::java.lang.AssertionError.<init>:(Ljava/lang/Object;)V.null-pointer-exception.1] line 74 Null pointer check: SUCCESS
+[java::java.lang.AssertionError.<init>:(Ljava/lang/Object;)V.bad-dynamic-cast.1] line 76 Dynamic cast check: SUCCESS
+[java::java.lang.AssertionError.<init>:(Ljava/lang/Object;)V.null-pointer-exception.2] line 76 Null pointer check: SUCCESS
+
+java/lang/AssertionError.java function java::java.lang.AssertionError.<init>:(Ljava/lang/String;)V
+[java::java.lang.AssertionError.<init>:(Ljava/lang/String;)V.null-pointer-exception.1] line 58 Null pointer check: SUCCESS
+
+java/lang/Class.java function java::java.lang.Class.cproverInitializeClassLiteral:(Ljava/lang/String;ZZZZZZZ)V
+[java::java.lang.Class.cproverInitializeClassLiteral:(Ljava/lang/String;ZZZZZZZ)V.null-pointer-exception.1] line 473 Null pointer check: SUCCESS
+[java::java.lang.Class.cproverInitializeClassLiteral:(Ljava/lang/String;ZZZZZZZ)V.null-pointer-exception.2] line 474 Null pointer check: SUCCESS
+[java::java.lang.Class.cproverInitializeClassLiteral:(Ljava/lang/String;ZZZZZZZ)V.null-pointer-exception.3] line 475 Null pointer check: SUCCESS
+[java::java.lang.Class.cproverInitializeClassLiteral:(Ljava/lang/String;ZZZZZZZ)V.null-pointer-exception.4] line 476 Null pointer check: SUCCESS
+[java::java.lang.Class.cproverInitializeClassLiteral:(Ljava/lang/String;ZZZZZZZ)V.null-pointer-exception.5] line 477 Null pointer check: SUCCESS
+[java::java.lang.Class.cproverInitializeClassLiteral:(Ljava/lang/String;ZZZZZZZ)V.null-pointer-exception.6] line 478 Null pointer check: SUCCESS
+[java::java.lang.Class.cproverInitializeClassLiteral:(Ljava/lang/String;ZZZZZZZ)V.null-pointer-exception.7] line 479 Null pointer check: SUCCESS
+[java::java.lang.Class.cproverInitializeClassLiteral:(Ljava/lang/String;ZZZZZZZ)V.null-pointer-exception.8] line 480 Null pointer check: SUCCESS
+
+java/lang/Class.java function java::java.lang.Class.cproverNondetInitialize:()V
+[java::java.lang.Class.cproverNondetInitialize:()V.null-pointer-exception.1] line 454 Null pointer check: SUCCESS
+[java::java.lang.Class.cproverNondetInitialize:()V.null-pointer-exception.2] line 455 Null pointer check: SUCCESS
+
+java/lang/Class.java function java::java.lang.Class.desiredAssertionStatus:()Z
+[java::java.lang.Class.desiredAssertionStatus:()Z.null-pointer-exception.1] line 421 Null pointer check: SUCCESS
+[java::java.lang.Class.desiredAssertionStatus:()Z.null-pointer-exception.2] line 428 Null pointer check: SUCCESS
+[java::java.lang.Class.desiredAssertionStatus:()Z.null-pointer-exception.3] line 429 Null pointer check: SUCCESS
+[java::java.lang.Class.desiredAssertionStatus:()Z.null-pointer-exception.4] line 430 Null pointer check: SUCCESS
+[java::java.lang.Class.desiredAssertionStatus:()Z.null-pointer-exception.5] line 430 Null pointer check: SUCCESS
+[java::java.lang.Class.desiredAssertionStatus:()Z.null-pointer-exception.6] line 432 Null pointer check: SUCCESS
+
+java/lang/Class.java function java::java.lang.Class.getClassLoader:()Ljava/lang/ClassLoader;
+[java::java.lang.Class.getClassLoader:()Ljava/lang/ClassLoader;.null-pointer-exception.1] line 191 Null pointer check: SUCCESS
+
+java/lang/Class.java function java::java.lang.Class.getName:()Ljava/lang/String;
+[java::java.lang.Class.getName:()Ljava/lang/String;.null-pointer-exception.1] line 158 Null pointer check: SUCCESS
+
+java/lang/Enum.java function java::java.lang.Enum.<init>:(Ljava/lang/String;I)V
+[java::java.lang.Enum.<init>:(Ljava/lang/String;I)V.null-pointer-exception.1] line 117 Null pointer check: SUCCESS
+[java::java.lang.Enum.<init>:(Ljava/lang/String;I)V.null-pointer-exception.2] line 118 Null pointer check: SUCCESS
+[java::java.lang.Enum.<init>:(Ljava/lang/String;I)V.null-pointer-exception.3] line 119 Null pointer check: SUCCESS
+
+java/lang/Error.java function java::java.lang.Error.<init>:(Ljava/lang/String;)V
+[java::java.lang.Error.<init>:(Ljava/lang/String;)V.null-pointer-exception.1] line 70 Null pointer check: SUCCESS
+
+java/lang/Exception.java function java::java.lang.Exception.<init>:(Ljava/lang/String;)V
+[java::java.lang.Exception.<init>:(Ljava/lang/String;)V.null-pointer-exception.1] line 66 Null pointer check: SUCCESS
+
+java/lang/Exception.java function java::java.lang.Exception.<init>:(Ljava/lang/String;Ljava/lang/Throwable;)V
+[java::java.lang.Exception.<init>:(Ljava/lang/String;Ljava/lang/Throwable;)V.null-pointer-exception.1] line 84 Null pointer check: SUCCESS
+
+java/lang/IllegalArgumentException.java function java::java.lang.IllegalArgumentException.<init>:(Ljava/lang/String;Ljava/lang/Throwable;)V
+[java::java.lang.IllegalArgumentException.<init>:(Ljava/lang/String;Ljava/lang/Throwable;)V.null-pointer-exception.1] line 39 Null pointer check: SUCCESS
+
+java/lang/IllegalStateException.java function java::java.lang.IllegalStateException.<init>:(Ljava/lang/String;Ljava/lang/Throwable;)V
+[java::java.lang.IllegalStateException.<init>:(Ljava/lang/String;Ljava/lang/Throwable;)V.null-pointer-exception.1] line 39 Null pointer check: SUCCESS
+
+java/lang/Object.java function java::java.lang.Object.<init>:()V
+[java::java.lang.Object.<init>:()V.null-pointer-exception.1] line 40 Null pointer check: SUCCESS
+
+java/lang/RuntimeException.java function java::java.lang.RuntimeException.<init>:(Ljava/lang/String;)V
+[java::java.lang.RuntimeException.<init>:(Ljava/lang/String;)V.null-pointer-exception.1] line 36 Null pointer check: SUCCESS
+
+java/lang/RuntimeException.java function java::java.lang.RuntimeException.<init>:(Ljava/lang/String;Ljava/lang/Throwable;)V
+[java::java.lang.RuntimeException.<init>:(Ljava/lang/String;Ljava/lang/Throwable;)V.null-pointer-exception.1] line 40 Null pointer check: SUCCESS
+
+java/lang/Throwable.java function java::java.lang.Throwable.<init>:(Ljava/lang/String;)V
+[java::java.lang.Throwable.<init>:(Ljava/lang/String;)V.null-pointer-exception.2] line 201 Null pointer check: SUCCESS
+[java::java.lang.Throwable.<init>:(Ljava/lang/String;)V.null-pointer-exception.1] line 280 Null pointer check: SUCCESS
+[java::java.lang.Throwable.<init>:(Ljava/lang/String;)V.null-pointer-exception.3] line 282 Null pointer check: SUCCESS
+
+java/lang/Throwable.java function java::java.lang.Throwable.<init>:(Ljava/lang/String;Ljava/lang/Throwable;)V
+[java::java.lang.Throwable.<init>:(Ljava/lang/String;Ljava/lang/Throwable;)V.null-pointer-exception.2] line 201 Null pointer check: SUCCESS
+[java::java.lang.Throwable.<init>:(Ljava/lang/String;Ljava/lang/Throwable;)V.null-pointer-exception.1] line 302 Null pointer check: SUCCESS
+[java::java.lang.Throwable.<init>:(Ljava/lang/String;Ljava/lang/Throwable;)V.null-pointer-exception.3] line 304 Null pointer check: SUCCESS
+[java::java.lang.Throwable.<init>:(Ljava/lang/String;Ljava/lang/Throwable;)V.null-pointer-exception.4] line 305 Null pointer check: SUCCESS
+
+java/lang/Throwable.java function java::java.lang.Throwable.initCause:(Ljava/lang/Throwable;)Ljava/lang/Throwable;
+[java::java.lang.Throwable.initCause:(Ljava/lang/Throwable;)Ljava/lang/Throwable;.null-pointer-exception.1] line 474 Null pointer check: SUCCESS
+[java::java.lang.Throwable.initCause:(Ljava/lang/Throwable;)Ljava/lang/Throwable;.null-pointer-exception.2] line 475 Null pointer check: SUCCESS
+[java::java.lang.Throwable.initCause:(Ljava/lang/Throwable;)Ljava/lang/Throwable;.null-pointer-exception.3] line 475 Null pointer check: SUCCESS
+[java::java.lang.Throwable.initCause:(Ljava/lang/Throwable;)Ljava/lang/Throwable;.null-pointer-exception.4] line 476 Null pointer check: SUCCESS
+[java::java.lang.Throwable.initCause:(Ljava/lang/Throwable;)Ljava/lang/Throwable;.null-pointer-exception.5] line 476 Null pointer check: SUCCESS
+[java::java.lang.Throwable.initCause:(Ljava/lang/Throwable;)Ljava/lang/Throwable;.null-pointer-exception.6] line 476 Null pointer check: SUCCESS
+[java::java.lang.Throwable.initCause:(Ljava/lang/Throwable;)Ljava/lang/Throwable;.null-pointer-exception.7] line 476 Null pointer check: SUCCESS
+[java::java.lang.Throwable.initCause:(Ljava/lang/Throwable;)Ljava/lang/Throwable;.null-pointer-exception.8] line 478 Null pointer check: SUCCESS
+[java::java.lang.Throwable.initCause:(Ljava/lang/Throwable;)Ljava/lang/Throwable;.null-pointer-exception.9] line 478 Null pointer check: SUCCESS
+[java::java.lang.Throwable.initCause:(Ljava/lang/Throwable;)Ljava/lang/Throwable;.null-pointer-exception.10] line 479 Null pointer check: SUCCESS
+
+** 0 of 136 failed (1 iterations)
+VERIFICATION SUCCESSFUL
