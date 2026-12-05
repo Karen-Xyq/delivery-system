@@ -60,6 +60,7 @@ final class Refunds {
         : "退款处理失败，平台可重试", orderId, null);
     if (success && Stage.of(pair.sub()) == Stage.EXCEPTION) {
       op.sql().exec("UPDATE delivery_task SET valid=0 WHERE sub_id=?", refund.text("sub_id"));
+      Inventory.release(op, pair.sub().text("id"));
       op.move(actor, pair, Stage.CANCELLED, reason);
     }
     return id;
