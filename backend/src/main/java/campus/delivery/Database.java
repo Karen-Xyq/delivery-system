@@ -14,7 +14,11 @@ final class Database {
 
   Database(Path path) throws IOException, SQLException {
     Path absolute = path.toAbsolutePath().normalize();
-    Files.createDirectories(absolute.getParent());
+    Path parent = absolute.getParent();
+    if (parent == null) {
+      throw new IOException("数据库路径必须包含文件名：" + absolute);
+    }
+    Files.createDirectories(parent);
     url = "jdbc:sqlite:" + absolute;
     transaction(sql -> {
       for (String statement : resource("/schema.sql").split(";")) {

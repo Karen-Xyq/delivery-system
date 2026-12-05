@@ -3,6 +3,7 @@ package campus.delivery;
 import java.sql.SQLException;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.math.BigDecimal;
 
 final class Shopping {
   private Shopping() {}
@@ -56,13 +57,27 @@ final class Shopping {
       String id = entry.getKey();
       long price = Catalog.product(op, id).number("price");
       Object selected = entry.getValue();
-      if (!(selected instanceof Number) || ((Number) selected).doubleValue() != price) {
+      if (!priceMatches(selected, price)) {
         throw Problem.conflict("价格再次变化，请核对后确认");
       }
       op.sql().exec("UPDATE cart SET quoted_price = ? WHERE owner = ? AND product_id = ?",
           price, actor.id(), id);
     }
     return null;
+  }
+
+  private static boolean priceMatches(Object selected, long price) {
+    if (!(selected instanceof Number number)) {
+      return false;
+    }
+    try {
+      BigDecimal selectedPrice = number instanceof BigDecimal decimal
+        ? decimal
+        : new BigDecimal(number.toString());
+      return selectedPrice.compareTo(BigDecimal.valueOf(price)) == 0;
+    } catch (NumberFormatException exception) {
+      return false;
+    }
   }
 
   static Object favorite(Operation op, Actor actor, Params params) throws SQLException {
