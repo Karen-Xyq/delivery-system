@@ -1,0 +1,76 @@
+﻿Experiment 4, section 2.2 - API integration test
+Started: 2026-12-05T07:26:33.8610786-08:00
+Default database SHA-256 before: 1C6DE01411383BD60CE58B1628BFEB912FA7298003C5A96F9761B186CAA99C4D
+
+> .\build.cmd package
+Buildfile: C:\Users\Lenovo\Desktop\delivery-desktop\build.xml
+
+compile:
+
+package:
+      [jar] Building jar: C:\Users\Lenovo\Desktop\delivery-desktop\out\campus-delivery.jar
+
+BUILD SUCCESSFUL
+Total time: 2 seconds
+Build exit code: 0
+
+> node test/api-regression.mjs
+PASS two shops, idempotent creation, private address-book and frozen snapshot, combined filters
+PASS payment retry/concurrency, role boundaries, partial refund, rider reassignment and statistics
+PASS changed price confirmation, pickup dispute and 30-minute completion
+PASS 15-minute cancellation cannot be paid
+PASS two customers race for last stock; exactly one payment wins
+PASS SQLite persists after backend restart
+6 scenario groups passed
+Regression exit code: 0
+
+> node <temporary copy of test/api-regression.mjs with trace and supplemental assertions>
+Trace script: C:\Users\Lenovo\AppData\Local\Temp\campus-integration-trace-64ba40f35f0b4805926decd2671147fb.mjs
+TRACE startup {"base":"http://127.0.0.1:53345","database":"C:\\Users\\Lenovo\\AppData\\Local\\Temp\\campus-delivery-test-92eIk5\\test.db","health":"ok"}
+PASS two shops, idempotent creation, private address-book and frozen snapshot, combined filters
+TRACE create {"order":"O01a74e83e00546e5","status":"待支付","total":5340,"payment":null,"subs":[{"id":"Sf927bd1c0adc4cff","shop":"s1","status":"待支付","total":3360,"items":[{"id":"p1","qty":2}]},{"id":"S07ac2586c1ae4a58","shop":"s4","status":"待支付","total":1980,"items":[{"id":"p11","qty":1}]}],"stock":{"p1":26,"p11":26}}
+TRACE simulated payment failure {"status":"待支付","payment":null,"stock":{"p1":26,"p11":26}}
+TRACE concurrent payment success {"paymentIds":["PAYc8286f1a5fda4933","PAYc8286f1a5fda4933"],"amount":5340,"subStatuses":[{"shop":"s1","status":"待接单"},{"shop":"s4","status":"待接单"}],"stock":{"p1":24,"p11":25}}
+TRACE immediate result after rejection {"sub":"Sf927bd1c0adc4cff","status":"拒单","reason":"Out of ingredients","otherSub":{"id":"S07ac2586c1ae4a58","status":"待接单"},"stock":{"p1":26,"p11":25},"refunds":[{"id":"F8c9d7645ca714dc8","sub":"Sf927bd1c0adc4cff","amount":3360,"status":"待处理","reason":"Out of ingredients"}]}
+TRACE simulated refund failure {"id":"F8c9d7645ca714dc8","status":"退款失败"}
+TRACE refund retry and duplicate request {"orderStatus":"部分终止","subs":[{"shop":"s1","status":"拒单"},{"shop":"s4","status":"已完成"}],"refunds":[{"id":"F8c9d7645ca714dc8","sub":"Sf927bd1c0adc4cff","amount":3360,"status":"已退款","reason":"Retry success"}],"completedToday":1}
+PASS payment retry/concurrency, role boundaries, partial refund, rider reassignment and statistics
+PASS changed price confirmation, pickup dispute and 30-minute completion
+PASS 15-minute cancellation cannot be paid
+PASS two customers race for last stock; exactly one payment wins
+PASS SQLite persists after backend restart
+6 scenario groups passed
+Trace exit code: 0
+
+Default database SHA-256 after: 1C6DE01411383BD60CE58B1628BFEB912FA7298003C5A96F9761B186CAA99C4D
+Default database hash matches: True
+Trace SQLite directory exists after cleanup: False
+Trace script exists after cleanup: False
+
+实验四 2.2 集成测试记录
+
+运行方式
+按 README.md 的说明打包，直接运行 test/api-regression.mjs，完整回归 6 组通过。
+目标场景使用脚本第 82–136 行的跨店订单。第二次运行保留原断言，在临时脚本副本中增加查询、断言和 TRACE 输出，记录具体响应字段，两次运行使用各自新建的临时 SQLite。两次退出码均为 0。
+
+步骤 | 预期结果 | 实际结果
+跨店下单 | 一张待支付主单，s1 和 s4 各有一个子单，重复提交返回同一订单号 | 原断言通过，实际商品为 p1 × 2 和 p11 × 1，主单金额 5340 分，两子单均待支付
+模拟支付失败 | 保持待支付，库存不变 | 待支付，成功支付字段为空，p1 和 p11 余量均为 26
+并发支付成功 | 两请求返回相同支付单号，两子单待接单，各自扣减一次库存 | 两次返回同一支付单号，实付 5340 分，两子单待接单，p1 库存 26 → 24，p11 库存 26 → 25
+商家拒单 | M0001 拒绝 s1，释放其占用，s4 仍待接单 | s1 状态为拒单，原因 Out of ingredients，p1 库存 24 → 26，s4 仍待接单且 p11 库存保持 25
+创建退款 | 拒单后立即出现一笔待处理退款，金额等于 s1 子单总额 | 紧接拒单查询得到一笔待处理退款，关联 s1 子单，金额 3360 分，与拒单原因一致
+配送和退款重试 | s4 正常完成；首次退款模拟失败，可重试成功，重复请求保留原退款 | s4 已完成；退款状态依次为待处理、退款失败、已退款，最终仍只有同一笔退款，主单部分终止
+
+源码调用与断言对应
+下列 Java 源文件位于 backend/src/main/java/campus/delivery。
+- Server.java:97、101、109 处理会话、状态读取和操作请求，脚本通过 HTTP 发起操作并检查状态码。
+- DeliveryApplication.java:21、30、80 附近鉴权，执行操作分派，在数据库事务内完成操作并返回状态。
+- Shopping.java:11、93 写入购物车与配送地址，供跨店下单读取。
+- Orders.java:19、133 创建主单及各店子单，处理重复提交，以及模拟支付和重复支付请求。
+- Fulfillment.java:9、29 校验商家与子单归属，拒单分支依次释放库存、更新子单状态并请求退款。
+- Inventory.java:47、66 写入库存占用并按拒单子单释放，占用变化由状态接口的商品余量验证。
+- Refunds.java:8、30 为拒单子单创建待处理退款，按子单总额关联原支付单，并处理管理员退款重试。
+- Views.java:22、66、178 生成角色可见的订单和退款状态，供脚本断言子单归属、状态和退款金额。
+- Database.java:53 使用 SQLite 事务提交状态更新，拒单、库存释放和退款创建由同一次业务操作提交。
+
+本次构建及两次测试运行均成功。模拟支付失败和模拟退款失败的返回状态符合用例预期。

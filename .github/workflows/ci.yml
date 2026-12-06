@@ -1,0 +1,36 @@
+name: Delivery Desktop CI
+
+# 每次推送或更新拉取请求时执行单元测试。
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    name: Java unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      # 沿用本地测试的 Java 17 编译目标。
+      - name: Compile JSON parser and tests
+        run: |
+          javac --release 17 -encoding UTF-8 -d out/json-unit \
+            test/unit/JsonParserTest.java \
+            backend/src/main/java/campus/delivery/Json.java \
+            backend/src/main/java/campus/delivery/Problem.java \
+            backend/src/main/java/campus/delivery/Sql.java
+
+      # 测试失败时，Java 的非零退出码会使此步骤失败。
+      - name: Run the 12 JSON parser unit tests
+        run: java -cp out/json-unit campus.delivery.JsonParserTest
